@@ -31,7 +31,7 @@ boxes.forEach((box)=>{
         box.innerText= turnOfO ? "O" : "X"
         turnOfO = !turnOfO
         box.disabled = true //disabling btn so its value cannot be change once opytion is chosen
-        count = count++
+        count++
         checkWinner()
     })
 })
