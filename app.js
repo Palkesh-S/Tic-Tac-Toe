@@ -5,7 +5,7 @@ let msgContainer =document.querySelector(".game-over")
 let winnerMsg = document.querySelector("#winner-msg")
 
 let turnOfO = true
-
+let count = 0
 
 let winningPatterns = [
     [0,1,2],
@@ -20,6 +20,7 @@ let winningPatterns = [
 
 const resetGame = ()=>{
   turnOfO = true
+  count = 0
   enableBoxes()
   msgContainer.classList.add("hide")
   reset.classList.remove("hide")  
@@ -30,6 +31,7 @@ boxes.forEach((box)=>{
         box.innerText= turnOfO ? "O" : "X"
         turnOfO = !turnOfO
         box.disabled = true //disabling btn so its value cannot be change once opytion is chosen
+        count = count++
         checkWinner()
     })
 })
@@ -55,6 +57,13 @@ const showWinner = (winner)=>{
     reset.classList.add("hide")
 }
 
+const drawCondition = () =>{
+    disableBoxes();
+    winnerMsg.innerText = `It's a draw! No one wins` 
+    msgContainer.classList.remove("hide") 
+    reset.classList.add("hide") 
+}
+
 const checkWinner = ()=>{
     for (let pattern of winningPatterns){
         
@@ -66,12 +75,15 @@ const checkWinner = ()=>{
             if(pos1Val === pos2Val && pos2Val === pos3Val){
                 console.log(`Winner is ${pos1Val}`);
                 showWinner(pos1Val)
+                return
             }
         }
+    }
+
+    if (count === 9) {
+        drawCondition();
     }
 }
 
 newGamebtn.addEventListener("click",resetGame)
 reset.addEventListener("click",resetGame)
-
-
